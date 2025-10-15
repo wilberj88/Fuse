@@ -1,0 +1,414 @@
+{
+  "generated_at": "2025-10-14T17:31:09.505Z",
+  "total_scenarios": 20,
+  "test_scenarios": [
+    {
+      "scenario_name": "successful_verification",
+      "description": "Standard successful verification with all information provided",
+      "application_data": {
+        "name": "Jonathan Boehm",
+        "date_of_birth": "2000-07-24",
+        "ssn_last_four": "4084",
+        "street_address": "57131 Candido Road",
+        "unit_number": "Apt 6O",
+        "city": "West Cade",
+        "state": "Vermont",
+        "zip_code": "32124",
+        "email": "jonathan.boehm29@yahoo.com",
+        "monthly_income": 8582,
+        "employment_status": "employed",
+        "job_tenure_months": 103
+      },
+      "expected_outcome": "success",
+      "id": "test_1"
+    },
+    {
+      "scenario_name": "self_employed_applicant",
+      "description": "Self-employed applicant with variable income",
+      "application_data": {
+        "name": "Ramona Vandervort",
+        "date_of_birth": "2002-08-02",
+        "ssn_last_four": "6131",
+        "street_address": "45811 Caesar Ramp",
+        "unit_number": null,
+        "city": "St. Charles",
+        "state": "Oklahoma",
+        "zip_code": "50397",
+        "email": "ramona_vandervort64@gmail.com",
+        "monthly_income": 7244,
+        "employment_status": "self-employed",
+        "job_tenure_months": null
+      },
+      "expected_outcome": "success",
+      "id": "test_2"
+    },
+    {
+      "scenario_name": "identity_verification_failure",
+      "description": "Identity verification fails after 2 attempts",
+      "application_data": {
+        "name": "Justyn Lueilwitz",
+        "date_of_birth": "1965-04-11",
+        "ssn_last_four": "5316",
+        "street_address": "750 Altenwerth Mall",
+        "unit_number": null,
+        "city": "Strackeside",
+        "state": "Hawaii",
+        "zip_code": "11655",
+        "email": null,
+        "monthly_income": 2988,
+        "employment_status": "employed",
+        "job_tenure_months": 27
+      },
+      "expected_outcome": "failed",
+      "notes": "User provides incorrect date of birth and SSN twice",
+      "id": "test_3"
+    },
+    {
+      "scenario_name": "job_tenure_discrepancy",
+      "description": "Job tenure stated differs from application by more than 15 months",
+      "application_data": {
+        "name": "Lindsey Hirthe",
+        "date_of_birth": "1994-12-08",
+        "ssn_last_four": "7754",
+        "street_address": "245 Lavonne Crossing",
+        "unit_number": null,
+        "city": "North Miami Beach",
+        "state": "Montana",
+        "zip_code": "19927",
+        "email": "lindsey_hirthe65@yahoo.com",
+        "monthly_income": 14160,
+        "employment_status": "employed",
+        "job_tenure_months": 60
+      },
+      "expected_outcome": "success",
+      "notes": "User states 8 months but application shows 60 months. Discrepancy explained.",
+      "id": "test_4"
+    },
+    {
+      "scenario_name": "no_email_provided",
+      "description": "Applicant does not have email address",
+      "application_data": {
+        "name": "Madisen Bradtke",
+        "date_of_birth": "1967-07-13",
+        "ssn_last_four": "4532",
+        "street_address": "551 Feest Harbor",
+        "unit_number": null,
+        "city": "New Braunfels",
+        "state": "South Dakota",
+        "zip_code": "65432",
+        "email": null,
+        "monthly_income": 5504,
+        "employment_status": "employed",
+        "job_tenure_months": 116
+      },
+      "expected_outcome": "success",
+      "id": "test_5"
+    },
+    {
+      "scenario_name": "address_with_unit_clarification",
+      "description": "User initially forgets unit number, provides it when asked",
+      "application_data": {
+        "name": "Kristina Aufderhar",
+        "date_of_birth": "1993-05-12",
+        "ssn_last_four": "6047",
+        "street_address": "8894 Elmer Fall",
+        "unit_number": "Apt 15F",
+        "city": "Portage",
+        "state": "Arizona",
+        "zip_code": "76206",
+        "email": null,
+        "monthly_income": 10305,
+        "employment_status": "employed",
+        "job_tenure_months": 16
+      },
+      "expected_outcome": "success",
+      "id": "test_6"
+    },
+    {
+      "scenario_name": "recent_job_change",
+      "description": "Applicant recently changed jobs (6 months ago)",
+      "application_data": {
+        "name": "Emilia Hilll",
+        "date_of_birth": "2005-11-02",
+        "ssn_last_four": "7688",
+        "street_address": "907 Poplar Avenue",
+        "unit_number": null,
+        "city": "Fort Giovanny",
+        "state": "Tennessee",
+        "zip_code": "86639",
+        "email": null,
+        "monthly_income": 8788,
+        "employment_status": "employed",
+        "job_tenure_months": 6
+      },
+      "expected_outcome": "success",
+      "id": "test_7"
+    },
+    {
+      "scenario_name": "partial_identity_failure_then_success",
+      "description": "User provides wrong DOB on first attempt, correct on second",
+      "application_data": {
+        "name": "Marcelo Barrows",
+        "date_of_birth": "1989-12-31",
+        "ssn_last_four": "6473",
+        "street_address": "368 Feest Skyway",
+        "unit_number": null,
+        "city": "Annabellehaven",
+        "state": "Colorado",
+        "zip_code": "25692",
+        "email": null,
+        "monthly_income": 10014,
+        "employment_status": "self-employed",
+        "job_tenure_months": null
+      },
+      "expected_outcome": "success",
+      "notes": "First attempt fails, second attempt succeeds",
+      "id": "test_8"
+    },
+    {
+      "scenario_name": "successful_verification",
+      "description": "Standard successful verification with all information provided",
+      "application_data": {
+        "name": "Kaycee Lehner",
+        "date_of_birth": "1980-04-30",
+        "ssn_last_four": "0231",
+        "street_address": "258 Schroeder Manors",
+        "unit_number": null,
+        "city": "Valentineshire",
+        "state": "Georgia",
+        "zip_code": "19788",
+        "email": "kaycee_lehner@yahoo.com",
+        "monthly_income": 4848,
+        "employment_status": "employed",
+        "job_tenure_months": 94
+      },
+      "expected_outcome": "success",
+      "id": "test_9"
+    },
+    {
+      "scenario_name": "self_employed_applicant",
+      "description": "Self-employed applicant with variable income",
+      "application_data": {
+        "name": "Orland Jaskolski",
+        "date_of_birth": "1981-03-06",
+        "ssn_last_four": "3960",
+        "street_address": "8985 E 8th Street",
+        "unit_number": null,
+        "city": "West Kellyboro",
+        "state": "Louisiana",
+        "zip_code": "55648",
+        "email": "orland_jaskolski@hotmail.com",
+        "monthly_income": 9939,
+        "employment_status": "self-employed",
+        "job_tenure_months": null
+      },
+      "expected_outcome": "success",
+      "id": "test_10"
+    },
+    {
+      "scenario_name": "identity_verification_failure",
+      "description": "Identity verification fails after 2 attempts",
+      "application_data": {
+        "name": "Miracle Nader",
+        "date_of_birth": "1982-09-25",
+        "ssn_last_four": "9464",
+        "street_address": "378 N Pearl Street",
+        "unit_number": "Apt 9L",
+        "city": "Fort Victoriaside",
+        "state": "Kansas",
+        "zip_code": "36423",
+        "email": null,
+        "monthly_income": 13713,
+        "employment_status": "employed",
+        "job_tenure_months": 13
+      },
+      "expected_outcome": "failed",
+      "notes": "User provides incorrect date of birth and SSN twice",
+      "id": "test_11"
+    },
+    {
+      "scenario_name": "job_tenure_discrepancy",
+      "description": "Job tenure stated differs from application by more than 15 months",
+      "application_data": {
+        "name": "Philip Mitchell",
+        "date_of_birth": "2005-07-01",
+        "ssn_last_four": "3353",
+        "street_address": "6877 Stokes Drives",
+        "unit_number": null,
+        "city": "Skokie",
+        "state": "West Virginia",
+        "zip_code": "35528",
+        "email": "philip.mitchell@hotmail.com",
+        "monthly_income": 13503,
+        "employment_status": "employed",
+        "job_tenure_months": 60
+      },
+      "expected_outcome": "success",
+      "notes": "User states 8 months but application shows 60 months. Discrepancy explained.",
+      "id": "test_12"
+    },
+    {
+      "scenario_name": "no_email_provided",
+      "description": "Applicant does not have email address",
+      "application_data": {
+        "name": "Jerrod Klocko",
+        "date_of_birth": "1955-02-04",
+        "ssn_last_four": "1170",
+        "street_address": "5408 Hamill Locks",
+        "unit_number": "Apt 0M",
+        "city": "Kovacektown",
+        "state": "New Hampshire",
+        "zip_code": "95600",
+        "email": null,
+        "monthly_income": 6936,
+        "employment_status": "self-employed",
+        "job_tenure_months": null
+      },
+      "expected_outcome": "success",
+      "id": "test_13"
+    },
+    {
+      "scenario_name": "address_with_unit_clarification",
+      "description": "User initially forgets unit number, provides it when asked",
+      "application_data": {
+        "name": "Ava Ernser",
+        "date_of_birth": "1991-11-23",
+        "ssn_last_four": "9219",
+        "street_address": "299 Triston Circles",
+        "unit_number": "Apt 15F",
+        "city": "Rhiannaton",
+        "state": "Oklahoma",
+        "zip_code": "39523",
+        "email": null,
+        "monthly_income": 8134,
+        "employment_status": "employed",
+        "job_tenure_months": 114
+      },
+      "expected_outcome": "success",
+      "id": "test_14"
+    },
+    {
+      "scenario_name": "recent_job_change",
+      "description": "Applicant recently changed jobs (6 months ago)",
+      "application_data": {
+        "name": "Mercedes Homenick",
+        "date_of_birth": "1978-02-06",
+        "ssn_last_four": "3723",
+        "street_address": "2735 Mann Skyway",
+        "unit_number": "Apt 0W",
+        "city": "New Angelinaworth",
+        "state": "Indiana",
+        "zip_code": "70904",
+        "email": null,
+        "monthly_income": 11526,
+        "employment_status": "employed",
+        "job_tenure_months": 6
+      },
+      "expected_outcome": "success",
+      "id": "test_15"
+    },
+    {
+      "scenario_name": "partial_identity_failure_then_success",
+      "description": "User provides wrong DOB on first attempt, correct on second",
+      "application_data": {
+        "name": "Monserrate DuBuque",
+        "date_of_birth": "1999-05-19",
+        "ssn_last_four": "8163",
+        "street_address": "584 Bayer Ports",
+        "unit_number": null,
+        "city": "North Vanessachester",
+        "state": "Arkansas",
+        "zip_code": "66065",
+        "email": "monserrate_dubuque95@hotmail.com",
+        "monthly_income": 9449,
+        "employment_status": "employed",
+        "job_tenure_months": 24
+      },
+      "expected_outcome": "success",
+      "notes": "First attempt fails, second attempt succeeds",
+      "id": "test_16"
+    },
+    {
+      "scenario_name": "successful_verification",
+      "description": "Standard successful verification with all information provided",
+      "application_data": {
+        "name": "Lucinda Lebsack-Rempel",
+        "date_of_birth": "1973-12-26",
+        "ssn_last_four": "1507",
+        "street_address": "328 Grange Road",
+        "unit_number": "Apt 4A",
+        "city": "Rolfsonhaven",
+        "state": "North Carolina",
+        "zip_code": "11299",
+        "email": "lucinda.lebsack-rempel23@gmail.com",
+        "monthly_income": 9278,
+        "employment_status": "self-employed",
+        "job_tenure_months": null
+      },
+      "expected_outcome": "success",
+      "id": "test_17"
+    },
+    {
+      "scenario_name": "self_employed_applicant",
+      "description": "Self-employed applicant with variable income",
+      "application_data": {
+        "name": "Linwood Ritchie",
+        "date_of_birth": "1998-02-21",
+        "ssn_last_four": "8781",
+        "street_address": "75794 Reilly Run",
+        "unit_number": null,
+        "city": "Kutchton",
+        "state": "New Jersey",
+        "zip_code": "57336",
+        "email": "linwood.ritchie21@hotmail.com",
+        "monthly_income": 2822,
+        "employment_status": "self-employed",
+        "job_tenure_months": null
+      },
+      "expected_outcome": "success",
+      "id": "test_18"
+    },
+    {
+      "scenario_name": "identity_verification_failure",
+      "description": "Identity verification fails after 2 attempts",
+      "application_data": {
+        "name": "Larissa Wisoky",
+        "date_of_birth": "2003-06-09",
+        "ssn_last_four": "8389",
+        "street_address": "7590 E Washington Avenue",
+        "unit_number": "Apt 9I",
+        "city": "Pharr",
+        "state": "Kansas",
+        "zip_code": "67720",
+        "email": null,
+        "monthly_income": 7010,
+        "employment_status": "employed",
+        "job_tenure_months": 79
+      },
+      "expected_outcome": "failed",
+      "notes": "User provides incorrect date of birth and SSN twice",
+      "id": "test_19"
+    },
+    {
+      "scenario_name": "job_tenure_discrepancy",
+      "description": "Job tenure stated differs from application by more than 15 months",
+      "application_data": {
+        "name": "Maximilian Spinka",
+        "date_of_birth": "1997-07-09",
+        "ssn_last_four": "7942",
+        "street_address": "653 Ziemann Manors",
+        "unit_number": null,
+        "city": "Port Cornelius",
+        "state": "Minnesota",
+        "zip_code": "91818",
+        "email": "maximilian_spinka@hotmail.com",
+        "monthly_income": 8400,
+        "employment_status": "employed",
+        "job_tenure_months": 60
+      },
+      "expected_outcome": "success",
+      "notes": "User states 8 months but application shows 60 months. Discrepancy explained.",
+      "id": "test_20"
+    }
+  ]
+}

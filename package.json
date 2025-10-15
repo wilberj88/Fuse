@@ -1,0 +1,96 @@
+{
+  "name": "financial-verification-system",
+  "version": "1.0.0",
+  "description": "Multi-stage verification system with chat and voice capabilities for financial services",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "test:unit": "jest --testPathPattern=tests/unit",
+    "test:integration": "jest --testPathPattern=tests/integration",
+    "test:e2e": "jest --testPathPattern=tests/e2e",
+    "test:scenarios": "jest tests/e2e/scenarios.test.js",
+    "test:conversation-quality": "jest tests/e2e/conversation-quality.test.js",
+    "simulator": "node src/simulator/cli.js interactive",
+    "simulator:automated": "node src/simulator/cli.js automated",
+    "simulator:scenario": "node src/simulator/cli.js scenario",
+    "generate-mock": "node src/simulator/generate-mock-data.js",
+    "export-logs": "node src/simulator/export-logs.js",
+    "lint": "eslint src/**/*.js",
+    "lint:fix": "eslint src/**/*.js --fix"
+  },
+  "keywords": [
+    "verification",
+    "financial-services",
+    "llm",
+    "voice-bot",
+    "chatbot",
+    "identity-verification"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "winston": "^3.11.0",
+    "joi": "^17.11.0",
+    "zod": "^3.22.4",
+    "pg": "^8.11.3",
+    "redis": "^4.6.11",
+    "ioredis": "^5.3.2",
+    "ws": "^8.15.1",
+    "axios": "^1.6.2",
+    "openai": "^4.20.1",
+    "@anthropic-ai/sdk": "^0.9.1",
+    "uuid": "^9.0.1",
+    "date-fns": "^2.30.0",
+    "multer": "^1.4.5-lts.1",
+    "form-data": "^4.0.0",
+    "node-cache": "^5.1.2"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^8.3.1",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "nodemon": "^3.0.2",
+    "eslint": "^8.55.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.29.0",
+    "eslint-plugin-jest": "^27.6.0",
+    "@types/jest": "^29.5.11",
+    "msw": "^2.0.11"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/index.js",
+      "!src/config/**"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 70,
+        "functions": 70,
+        "lines": 70,
+        "statements": 70
+      }
+    },
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/tests/setup.js"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=9.0.0"
+  }
+}
